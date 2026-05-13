@@ -1,0 +1,600 @@
+# Starship 配置 - 扁平化 Nord 配色主题
+# 需要 Nerd Font 字体支持
+
+# Nord 配色定义:
+# nord0:  #2E3440 (深色背景)
+# nord1:  #3B4252
+# nord2:  #434C5E
+# nord3:  #4C566A
+# nord4:  #D8DEE9 (浅色文字)
+# nord5:  #E5E9F0
+# nord6:  #ECEFF4
+# nord7:  #8FBCBB (青色)
+# nord8:  #88C0D0 (浅蓝)
+# nord9:  #81A1C1 (蓝色)
+# nord10: #5E81AC (深蓝)
+# nord11: #BF616A (红色)
+# nord12: #D08770 (橙色)
+# nord13: #EBCB8B (黄色)
+# nord14: #A3BE8C (绿色)
+# nord15: #B48EAD (紫色)
+
+format = """
+$os\
+$username\
+$hostname\
+$localip\
+$shlvl\
+$singularity\
+$kubernetes\
+$vcsh\
+$fossil_branch\
+$fossil_metrics\
+$git_branch\
+$git_commit\
+$git_state\
+$git_metrics\
+$git_status\
+$fill\
+$docker_context\
+$package\
+$c\
+$cmake\
+$cobol\
+$daml\
+$dart\
+$deno\
+$dotnet\
+$elixir\
+$elm\
+$erlang\
+$fennel\
+$gleam\
+$golang\
+$guix_shell\
+$haskell\
+$haxe\
+$helm\
+$java\
+$julia\
+$kotlin\
+$gradle\
+$lua\
+$nim\
+$nodejs\
+$ocaml\
+$opa\
+$perl\
+$php\
+$pulumi\
+$purescript\
+$python\
+$quarto\
+$raku\
+$rlang\
+$red\
+$ruby\
+$rust\
+$scala\
+$solidity\
+$swift\
+$terraform\
+$typst\
+$vlang\
+$vagrant\
+$zig\
+$buf\
+$nix_shell\
+$conda\
+$meson\
+$spack\
+$memory_usage\
+$aws\
+$gcloud\
+$openstack\
+$azure\
+$nats\
+$direnv\
+$env_var\
+$crystal\
+$custom\
+$sudo\
+$jobs\
+$directory\
+$time\
+$cmd_duration\
+$status\
+$battery\
+$container\
+$shell\
+$line_break\
+$character"""
+
+# 超时设置
+command_timeout = 1000
+
+# 扫描超时
+scan_timeout = 30
+
+# 在提示符前添加空行
+add_newline = false
+
+# 填充模块（用于右对齐）
+[fill]
+symbol = " "
+
+# 用户名
+[username]
+style_user = "bold #88C0D0"
+style_root = "bold #BF616A"
+format = "[$user]($style)"
+disabled = false
+show_always = true
+
+# 主机名
+[hostname]
+ssh_only = false
+format = "[@$hostname]($style) "
+style = "bold #81A1C1"
+disabled = false
+
+# 本地IP
+[localip]
+ssh_only = true
+format = "[ $localipv4]($style) "
+style = "#5E81AC"
+disabled = false
+
+# 目录
+[directory]
+style = "bold #8FBCBB"
+format = "[$path]($style)[$read_only]($read_only_style) "
+fish_style_pwd_dir_length = 1
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = "…/"
+read_only = " 󰌾"
+read_only_style = "#BF616A"
+home_symbol = "~"
+
+
+# Git 分支
+[git_branch]
+symbol = " "
+style = "bold #B48EAD"
+format = "[$symbol$branch(:$remote_branch)]($style) "
+truncation_length = 20
+truncation_symbol = "…"
+
+# Git 提交
+[git_commit]
+commit_hash_length = 7
+style = "#81A1C1"
+format = "[\\($hash$tag\\)]($style) "
+tag_symbol = " 󰓹 "
+only_detached = true
+tag_disabled = false
+
+# Git 状态
+[git_status]
+style = "#EBCB8B"
+format = '([$all_status$ahead_behind]($style) )'
+conflicted = "󰞇 ${count}"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+up_to_date = ""
+untracked = "?${count}"
+stashed = "󰏗 ${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+# Git 指标
+[git_metrics]
+disabled = false
+added_style = "#A3BE8C"
+deleted_style = "#BF616A"
+format = "([+$added]($added_style) )([-$deleted]($deleted_style) )"
+only_nonzero_diffs = true
+
+# Git 状态（rebase/merge等）
+[git_state]
+style = "bold #D08770"
+format = "\\([$state( $progress_current/$progress_total)]($style)\\) "
+rebase = "REBASING"
+merge = "MERGING"
+revert = "REVERTING"
+cherry_pick = " PICKING"
+bisect = "BISECTING"
+am = "AM"
+am_or_rebase = "AM/REBASE"
+
+# 命令执行时间
+[cmd_duration]
+min_time = 2_000
+style = "#D08770"
+format = "[ $duration]($style) "
+show_milliseconds = true
+
+# 作业数
+[jobs]
+symbol = "󰒓 "
+style = "#81A1C1"
+number_threshold = 1
+format = "[$symbol$number]($style) "
+
+# 时间
+[time]
+disabled = false
+style = "#4C566A"
+format = "[ $time]($style) "
+time_format = "%H:%M:%S"
+utc_time_offset = "local"
+
+# 电池
+[battery]
+full_symbol = "󰁹 "
+charging_symbol = "󰂄 "
+discharging_symbol = "󰂃 "
+unknown_symbol = "󰂑 "
+empty_symbol = "󰂎 "
+format = "[$symbol$percentage]($style) "
+
+[[battery.display]]
+threshold = 20
+style = "bold #BF616A"
+
+[[battery.display]]
+threshold = 50
+style = "#D08770"
+
+[[battery.display]]
+threshold = 80
+style = "#EBCB8B"
+
+[[battery.display]]
+threshold = 100
+style = "#A3BE8C"
+
+# 状态码
+[status]
+style = "#BF616A"
+symbol = "✘ "
+success_symbol = ""
+format = '[$symbol$status]($style) '
+map_symbol = false
+disabled = false
+
+# 提示符字符
+[character]
+success_symbol = "[❯](bold #A3BE8C)"
+error_symbol = "[❯](bold #BF616A)"
+vimcmd_symbol = "[❮](bold #88C0D0)"
+vimcmd_replace_one_symbol = "[❮](bold #B48EAD)"
+vimcmd_replace_symbol = "[❮](bold #B48EAD)"
+vimcmd_visual_symbol = "[❮](bold #EBCB8B)"
+
+# ========== 语言和工具 ==========
+
+# Package 版本
+[package]
+symbol = "󰏗 "
+style = "#D08770"
+format = "[$symbol$version]($style) "
+display_private = false
+
+# Docker
+[docker_context]
+symbol = " "
+style = "#88C0D0"
+format = "[$symbol$context]($style) "
+only_with_files = true
+detect_files = ["docker-compose.yml", "docker-compose.yaml", "Dockerfile"]
+
+# Kubernetes
+[kubernetes]
+symbol = "󱃾 "
+style = "#81A1C1"
+format = '[$symbol$context( \($namespace\))]($style) '
+disabled = false
+detect_files = ["k8s", "*.yaml"]
+detect_folders = [".kube"]
+
+[kubernetes.context_aliases]
+"dev.local.cluster.k8s" = "dev"
+"gke_.*_(?P<var_cluster>[\\w-]+)" = "gke-$var_cluster"
+
+# Python
+[python]
+symbol = " "
+style = "#EBCB8B"
+format = ' [${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+python_binary = ["python3", "python"]
+detect_extensions = ["py"]
+detect_files = [".python-version", "Pipfile", "pyproject.toml", "requirements.txt", "setup.py", "tox.ini"]
+
+# Node.js
+[nodejs]
+symbol = " "
+style = "#A3BE8C"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["js", "mjs", "cjs", "ts", "mts", "cts"]
+detect_files = ["package.json", ".node-version", ".nvmrc"]
+detect_folders = ["node_modules"]
+
+# Rust
+[rust]
+symbol = "󱘗 "
+style = "#D08770"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["rs"]
+detect_files = ["Cargo.toml"]
+
+# Go
+[golang]
+symbol = "󰟓 "
+style = "#88C0D0"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["go"]
+detect_files = ["go.mod", "go.sum", "go.work", "glide.yaml", "Gopkg.yml", "Gopkg.lock", ".go-version"]
+detect_folders = ["Godeps"]
+
+# Java
+[java]
+symbol = " "
+style = "#D08770"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["java", "class", "jar", "gradle", "clj", "cljc"]
+detect_files = ["pom.xml", "build.gradle.kts", "build.sbt", ".java-version", "deps.edn", "project.clj", "build.boot", ".sdkmanrc"]
+
+# Kotlin
+[kotlin]
+symbol = " "
+style = "#B48EAD"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["kt", "kts"]
+
+# C
+[c]
+symbol = " "
+style = "#81A1C1"
+format = "[$symbol($version(-$name) )]($style)"
+detect_extensions = ["c", "h"]
+detect_files = []
+
+# C++/CMake
+[cmake]
+symbol = " "
+style = "#81A1C1"
+format = "[$symbol($version )]($style)"
+detect_files = ["CMakeLists.txt", "CMakeCache.txt"]
+
+# Lua
+[lua]
+symbol = " "
+style = "#81A1C1"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["lua"]
+detect_files = [".lua-version"]
+detect_folders = ["lua"]
+
+# Ruby
+[ruby]
+symbol = "󰴭 "
+style = "#BF616A"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["rb"]
+detect_files = ["Gemfile", ".ruby-version"]
+detect_variables = ["RUBY_VERSION", "RBENV_VERSION"]
+
+# PHP
+[php]
+symbol = " "
+style = "#B48EAD"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["php"]
+detect_files = ["composer.json", ".php-version"]
+
+# Swift
+[swift]
+symbol = "󰛥 "
+style = "#D08770"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["swift"]
+detect_files = ["Package.swift"]
+
+# Dart
+[dart]
+symbol = " "
+style = "#88C0D0"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["dart"]
+detect_files = ["pubspec.yaml", "pubspec.yml", "pubspec.lock"]
+detect_folders = [".dart_tool"]
+
+# Elixir
+[elixir]
+symbol = " "
+style = "#B48EAD"
+format = '[$symbol($version \(OTP $otp_version\) )]($style)'
+detect_extensions = ["ex", "exs"]
+detect_files = ["mix.exs"]
+
+# Scala
+[scala]
+symbol = " "
+style = "#BF616A"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["sbt", "scala"]
+detect_files = [".scalaenv", ".sbtenv", "build.sbt"]
+
+# Haskell
+[haskell]
+symbol = " "
+style = "#B48EAD"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["hs", "cabal", "hs-boot"]
+detect_files = ["stack.yaml", "cabal.project"]
+
+# .NET
+[dotnet]
+symbol = "󰪮 "
+style = "#B48EAD"
+format = "[$symbol($version )(󰓾 $tfm )]($style)"
+detect_extensions = ["csproj", "fsproj", "xproj", "sln"]
+detect_files = ["global.json", "project.json", "Directory.Build.props", "Directory.Build.targets", "Packages.props"]
+
+# Zig
+[zig]
+symbol = " "
+style = "#D08770"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["zig"]
+detect_files = ["build.zig", "build.zig.zon"]
+
+# Nim
+[nim]
+symbol = "󰆥 "
+style = "#EBCB8B"
+format = "[$symbol($version )]($style)"
+detect_extensions = ["nim", "nims", "nimble"]
+detect_files = ["nim.cfg"]
+
+# Deno
+[deno]
+symbol = " "
+style = "#8FBCBB"
+format = "[$symbol($version )]($style)"
+detect_extensions = []
+detect_files = ["deno.json", "deno.jsonc", "mod.ts", "deps.ts", "mod.js", "deps.js"]
+
+# Terraform
+[terraform]
+symbol = "󱁢 "
+style = "#B48EAD"
+format = "[$symbol$workspace]($style) "
+detect_extensions = ["tf", "tfplan", "tfstate"]
+detect_files = []
+detect_folders = [".terraform"]
+
+# Helm
+[helm]
+symbol = "⎈ "
+style = "#88C0D0"
+format = "[$symbol($version )]($style)"
+detect_extensions = []
+detect_files = ["helmfile.yaml", "Chart.yaml"]
+
+# Pulumi
+[pulumi]
+symbol = " "
+style = "#EBCB8B"
+format = "[$symbol($stack )]($style)"
+search_upwards = true
+
+# ========== 云服务 ==========
+
+# AWS
+[aws]
+symbol = " "
+style = "#D08770"
+format = '[$symbol($profile )(\($region\) )(\[$duration\] )]($style)'
+expiration_symbol = "󰃰 "
+
+[aws.region_aliases]
+ap-southeast-2 = "au"
+us-east-1 = "va"
+us-west-2 = "or"
+
+# Google Cloud
+[gcloud]
+symbol = "󱇶 "
+style = "#81A1C1"
+format = '[$symbol$account(@$domain)(\($region\))]($style) '
+
+[gcloud.region_aliases]
+us-central1 = "uc1"
+asia-northeast1 = "an1"
+
+# Azure
+[azure]
+disabled = false
+symbol = "󰠅 "
+style = "#88C0D0"
+format = "[$symbol($subscription)]($style) "
+
+# ========== 环境 ==========
+
+# Conda
+[conda]
+symbol = " "
+style = "#A3BE8C"
+format = "[$symbol$environment]($style) "
+ignore_base = true
+truncation_length = 12
+
+# Nix Shell
+[nix_shell]
+symbol = " "
+style = "#88C0D0"
+format = '[$symbol$state( \($name\))]($style) '
+impure_msg = "[impure](bold #BF616A)"
+pure_msg = "[pure](bold #A3BE8C)"
+
+# 内存使用
+[memory_usage]
+symbol = "󰍛 "
+style = "#BF616A"
+format = "[$symbol${ram}( | ${swap})]($style) "
+threshold = 0
+disabled = true
+
+# Sudo
+[sudo]
+symbol = "󰌋 "
+style = "bold #BF616A"
+format = "[$symbol]($style)"
+disabled = false
+allow_windows = false
+
+# Shell
+[shell]
+disabled = true
+format = "[$indicator]($style) "
+style = "#4C566A"
+bash_indicator = "bash"
+zsh_indicator = "zsh"
+fish_indicator = "fish"
+powershell_indicator = "pwsh"
+
+# OS
+[os]
+disabled = false
+style = "#D8DEE9"
+format = "[$symbol]($style)"
+
+[os.symbols]
+Arch = "󰣇 "
+Debian = " "
+Fedora = " "
+Ubuntu = " "
+Macos = " "
+Linux = " "
+Windows = " "
+
+# 容器
+[container]
+symbol = "󰏗 "
+style = "#88C0D0"
+format = '[$symbol \[$name\]]($style) '
+
+# SHLVL（Shell层级）
+[shlvl]
+symbol = "󰜮 "
+style = "#EBCB8B"
+threshold = 2
+format = "[$symbol$shlvl]($style) "
+disabled = true
+

@@ -1,0 +1,16 @@
+var:
+  last_build_time: 1778655167
+  option:
+    extended_charset: true
+  previously_selected_schema: flypy
+  schema_access_time:
+    flypy: 1778653902
+    japanese: 1769950159
+    jde: 1768713224
+    jde_fixed: 1768713146
+    lansan: 1768705614
+    lansanbig: 1768310177
+    lansanguanfang: 1768309762
+    pinyin_simp: 1768710661
+    tiger: 1768727999
+    tigress: 1768734779
